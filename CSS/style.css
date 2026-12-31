@@ -1,0 +1,391 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f5f5ff;
+    background: #101225;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #292750, transparent 40%),
+        #101225;
+}
+
+button, input {
+    font: inherit;
+}
+
+.app-shell {
+    max-width: 1150px;
+    width: 92%;
+    margin: auto;
+}
+
+.topbar {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #303149;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: #b8a3ff;
+}
+
+.tagline {
+    color: #a4a6bd;
+    font-size: 14px;
+}
+
+.top-chip {
+    margin-left: auto;
+    padding: 9px 14px;
+    border-radius: 30px;
+    background: #282744;
+    color: #ffd580;
+    font-size: 13px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 40px 0;
+}
+
+.eyebrow, .small-label {
+    color: #a99aff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #aa91ff;
+}
+
+.hero-copy > p:last-child {
+    color: #b7b8ca;
+    line-height: 1.6;
+}
+
+.pet-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 22px;
+    background: #222440;
+    border: 1px solid #414265;
+    border-radius: 18px;
+}
+
+.pet-avatar {
+    font-size: 55px;
+}
+
+.pet-card h2 {
+    margin-bottom: 6px;
+}
+
+.pet-card p:last-child {
+    color: #aeb0c8;
+    font-size: 13px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    padding: 24px;
+    background: #1b1e36;
+    border: 1px solid #333652;
+    border-radius: 22px;
+    min-width: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+.section-icon {
+    font-size: 25px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: #c5c5da;
+    margin-bottom: 9px;
+}
+
+.form-row {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #414462;
+    border-radius: 9px;
+    background: #111329;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #aa91ff;
+}
+
+.add-button, .button {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-button, .primary {
+    color: white;
+    background: #7558de;
+}
+
+.add-button:hover, .primary:hover {
+    background: #8a71f1;
+}
+
+.topic-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.topic-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    padding: 14px;
+    border: 1px solid #3b3e59;
+    border-radius: 11px;
+    background: #242741;
+    color: white;
+    cursor: pointer;
+}
+
+.topic-item.active {
+    border-color: #a58aff;
+    background: #30294c;
+}
+
+.topic-item small {
+    color: #aeb0c5;
+    white-space: nowrap;
+}
+
+.arena {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 25px 12px;
+    background: #252743;
+    border: 1px solid #404263;
+    border-radius: 16px;
+}
+
+.fighter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+}
+
+.fighter-avatar {
+    font-size: 64px;
+}
+
+.fighter p {
+    color: #a8a9c0;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.fighter strong {
+    font-size: 14px;
+}
+
+.versus {
+    font-size: 14px;
+    color: #ffd480;
+    font-weight: bold;
+}
+
+.health-section {
+    margin: 23px 0;
+}
+
+.health-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    font-size: 13px;
+}
+
+.health-track {
+    height: 13px;
+    background: #484052;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: #ee6476;
+    transition: width 0.4s ease;
+}
+
+.timer-card {
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #3c3e5d;
+    background: #13162d;
+    border-radius: 16px;
+}
+
+.timer-display {
+    font-size: clamp(48px, 8vw, 65px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #c1aaff;
+    margin: 12px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.helper {
+    min-height: 36px;
+    color: #b9bad0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.timer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.secondary {
+    background: #35476b;
+    color: white;
+}
+
+.ghost {
+    background: #292b43;
+    border: 1px solid #444661;
+    color: white;
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.footnote {
+    margin-top: 15px;
+    text-align: center;
+    color: #a9abc3;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.status {
+    border-radius: 30px;
+    background: #33344d;
+    color: #d4d1ed;
+    padding: 7px 11px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.status-live {
+    background: #214b3e;
+    color: #9bf0c7;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #777b99;
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .tagline {
+        display: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .panel {
+        padding: 16px;
+    }
+
+    .arena {
+        padding: 20px 5px;
+    }
+
+    .fighter-avatar {
+        font-size: 48px;
+    }
+}

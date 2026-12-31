@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BossPet | Study. Fight. Evolve.</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <header class="topbar">
+            <div class="brand">⚔️ BossPet</div>
+            <span class="tagline">Your focus is your power.</span>
+            <span class="top-chip">🔥 Focus Quest</span>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">WELCOME TO YOUR BATTLEFIELD</p>
+                    <h1>Defeat your <span>syllabus.</span></h1>
+                    <p>
+                        Study hard, power up your pet and
+                        conquer your syllabus monsters.
+                    </p>
+                </div>
+
+                <div class="pet-card">
+                    <div class="pet-avatar">🐉</div>
+                    <div>
+                        <p class="small-label">YOUR COMPANION</p>
+                        <h2 id="petName">Spark</h2>
+                        <p>
+                            Level <span id="petLevel">1</span>
+                            · <span id="petXp">0</span> XP
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="main-grid">
+
+                <!-- SYLLABUS SECTION -->
+                <aside class="panel topics-panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">YOUR QUESTS</p>
+                            <h2>Syllabus Arena</h2>
+                        </div>
+                        <span class="section-icon">📚</span>
+                    </div>
+
+                    <form id="topicForm">
+                        <label for="topicInput">Add a syllabus topic</label>
+
+                        <div class="form-row">
+                            <input
+                                type="text"
+                                id="topicInput"
+                                placeholder="e.g. Trigonometry"
+                                maxlength="50"
+                                required
+                            >
+                            <button type="submit" class="add-button">
+                                Add
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="topicList" class="topic-list"></div>
+                </aside>
+
+                <!-- BATTLE SECTION -->
+                <section class="panel battle-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">YOUR BATTLEFIELD</p>
+                            <h2 id="bossName">Trigonometry Monster</h2>
+                        </div>
+                        <span id="sessionStatus" class="status">
+                            READY
+                        </span>
+                    </div>
+
+                    <div class="arena">
+
+                        <div class="fighter">
+                            <span class="fighter-avatar">🐉</span>
+                            <p>YOUR PET</p>
+                            <strong>Spark</strong>
+                        </div>
+
+                        <div class="versus">VS</div>
+
+                        <div class="fighter">
+                            <span class="fighter-avatar">👾</span>
+                            <p>TOPIC BOSS</p>
+                            <strong>Monster</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="health-section">
+                        <div class="health-label">
+                            <span>👾 Boss HP</span>
+                            <strong id="bossHpText">100 / 100</strong>
+                        </div>
+
+                        <div class="health-track">
+                            <div id="bossHpFill" class="health-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="timer-card">
+                        <p class="eyebrow">FOCUS SESSION</p>
+
+                        <div id="timerDisplay" class="timer-display">
+                            25:00
+                        </div>
+
+                        <p id="sessionMessage" class="helper">
+                            Complete five focused minutes to deal damage!
+                        </p>
+
+                        <div class="timer-actions">
+                            <button id="startBtn" class="button primary"
+                                type="button">
+                                Start Focus
+                            </button>
+
+                            <button id="pauseBtn" class="button secondary"
+                                type="button" disabled>
+                                Pause
+                            </button>
+
+                            <button id="resetBtn" class="button ghost"
+                                type="button">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="footnote">
+                        ⚡ Every 5 focused minutes = 10 damage.
+                        Planned breaks are penalty-free.
+                    </p>
+
+                </section>
+            </section>
+        </main>
+
+        <footer>
+            Made with ❤️ for students who want to defeat their syllabus.
+        </footer>
+
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
