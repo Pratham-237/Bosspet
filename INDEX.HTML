@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BossPet | Study. Fight. Evolve.</title>
+    <title>BossPet – Study. Battle. Evolve.</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -12,106 +12,154 @@
     <div class="app-shell">
 
         <header class="topbar">
-            <div class="brand">⚔️ BossPet</div>
-            <span class="tagline">Your focus is your power.</span>
-            <span class="top-chip">🔥 Focus Quest</span>
+            <div class="brand">🐉 BossPet</div>
+            <div class="tagline">Study. Battle. Evolve.</div>
         </header>
 
         <main>
             <section class="hero">
                 <div class="hero-copy">
-                    <p class="eyebrow">WELCOME TO YOUR BATTLEFIELD</p>
-                    <h1>Defeat your <span>syllabus.</span></h1>
+                    <p class="eyebrow">YOUR STUDY ADVENTURE</p>
+                    <h1>Level up your learning.</h1>
                     <p>
-                        Study hard, power up your pet and
-                        conquer your syllabus monsters.
+                        Defeat syllabus bosses, earn XP, and evolve your
+                        study companion with every focused session.
                     </p>
                 </div>
 
                 <div class="pet-card">
-                    <div class="pet-avatar">🐉</div>
+                    <div class="pet-avatar" id="petAvatar">🐣</div>
                     <div>
-                        <p class="small-label">YOUR COMPANION</p>
                         <h2 id="petName">Spark</h2>
-                        <p>
-                            Level <span id="petLevel">1</span>
-                            · <span id="petXp">0</span> XP
-                        </p>
+                        <p id="petEvolution">Baby</p>
+                        <p>Level <span id="petLevel">1</span></p>
+                        <p><span id="petXp">0</span> XP</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <div class="section-heading">
+                    <h2>Your Progress</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <p>Sessions</p>
+                        <h3 id="sessionsCompleted">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <p>Focus Minutes</p>
+                        <h3 id="focusMinutes">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">👹</div>
+                        <p>Bosses Defeated</p>
+                        <h3 id="bossesDefeated">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <p>Total XP</p>
+                        <h3 id="totalXp">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="streak-section">
+                <div class="section-heading">
+                    <h2>Daily Streak</h2>
+                    <p>Keep showing up and build your streak!</p>
+                </div>
+
+                <div class="streak-grid">
+                    <div class="streak-card">
+                        <p>🔥 Current Streak</p>
+                        <h3 id="currentStreak">0 days</h3>
+                    </div>
+
+                    <div class="streak-card">
+                        <p>🏆 Longest Streak</p>
+                        <h3 id="longestStreak">0 days</h3>
+                    </div>
+
+                    <div class="streak-card">
+                        <p>📅 Last Study Date</p>
+                        <h3 id="lastStudyDate">Not yet</h3>
                     </div>
                 </div>
             </section>
 
             <section class="main-grid">
 
-                <!-- SYLLABUS SECTION -->
-                <aside class="panel topics-panel">
+                <div class="panel">
                     <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">YOUR QUESTS</p>
-                            <h2>Syllabus Arena</h2>
-                        </div>
-                        <span class="section-icon">📚</span>
+                        <h2>📖 Your Syllabus</h2>
+                        <p>Add topics and turn them into boss battles.</p>
                     </div>
 
                     <form id="topicForm">
-                        <label for="topicInput">Add a syllabus topic</label>
+                        <label for="topicInput">Add a study topic</label>
 
                         <div class="form-row">
                             <input
                                 type="text"
                                 id="topicInput"
                                 placeholder="e.g. Trigonometry"
-                                maxlength="50"
                                 required
                             >
+
                             <button type="submit" class="add-button">
-                                Add
+                                + Add Topic
                             </button>
                         </div>
                     </form>
 
                     <div id="topicList" class="topic-list"></div>
-                </aside>
+                </div>
 
-                <!-- BATTLE SECTION -->
-                <section class="panel battle-panel">
-
+                <div class="panel battle-panel">
                     <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">YOUR BATTLEFIELD</p>
-                            <h2 id="bossName">Trigonometry Monster</h2>
-                        </div>
+                        <h2>⚔️ Boss Battle</h2>
                         <span id="sessionStatus" class="status">
-                            READY
+                            Ready
                         </span>
                     </div>
 
                     <div class="arena">
-
-                        <div class="fighter">
-                            <span class="fighter-avatar">🐉</span>
-                            <p>YOUR PET</p>
-                            <strong>Spark</strong>
+                        <div class="fighter battle-pet">
+                            <div class="fighter-avatar" id="battlePetAvatar">
+                                🐣
+                            </div>
+                            <h3 id="battlePetName">Spark</h3>
+                            <p>Your companion</p>
                         </div>
 
                         <div class="versus">VS</div>
 
-                        <div class="fighter">
-                            <span class="fighter-avatar">👾</span>
-                            <p>TOPIC BOSS</p>
-                            <strong>Monster</strong>
+                        <div class="fighter boss">
+                            <div class="fighter-avatar">👹</div>
+                            <h3 id="bossName">Trigonometry</h3>
+                            <p>Study Boss</p>
                         </div>
-
                     </div>
 
                     <div class="health-section">
                         <div class="health-label">
-                            <span>👾 Boss HP</span>
-                            <strong id="bossHpText">100 / 100</strong>
+                            <span>Boss Health</span>
+                            <span id="bossHpText">100 / 100 HP</span>
                         </div>
 
                         <div class="health-track">
-                            <div id="bossHpFill" class="health-fill"></div>
+                            <div
+                                id="bossHpFill"
+                                class="health-fill"
+                                style="width: 100%;"
+                            ></div>
                         </div>
                     </div>
 
@@ -122,43 +170,53 @@
                             25:00
                         </div>
 
-                        <p id="sessionMessage" class="helper">
-                            Complete five focused minutes to deal damage!
-                        </p>
-
                         <div class="timer-actions">
-                            <button id="startBtn" class="button primary"
-                                type="button">
-                                Start Focus
+                            <button id="startBtn" class="button primary">
+                                Start
                             </button>
 
-                            <button id="pauseBtn" class="button secondary"
-                                type="button" disabled>
+                            <button id="pauseBtn" class="button secondary">
                                 Pause
                             </button>
 
-                            <button id="resetBtn" class="button ghost"
-                                type="button">
+                            <button id="resetBtn" class="button ghost">
                                 Reset
                             </button>
                         </div>
+
+                        <p id="sessionMessage" class="helper">
+                            Start studying to begin your battle!
+                        </p>
+
+                        <div class="sound-controls">
+                            <button
+                                id="soundToggleBtn"
+                                type="button"
+                                class="button secondary"
+                            >
+                                🔊 Sound ON
+                            </button>
+
+                            <button
+                                id="testSoundBtn"
+                                type="button"
+                                class="button ghost"
+                            >
+                                🎵 Test Sounds
+                            </button>
+                        </div>
                     </div>
-
-                    <p class="footnote">
-                        ⚡ Every 5 focused minutes = 10 damage.
-                        Planned breaks are penalty-free.
-                    </p>
-
-                </section>
+                </div>
             </section>
         </main>
 
         <footer>
-            Made with ❤️ for students who want to defeat their syllabus.
+            <p>BossPet – Study. Battle. Evolve. 🐉</p>
         </footer>
 
     </div>
 
     <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/quest-feedback.js"></script>
 </body>
 </html>
