@@ -79,6 +79,7 @@ const topicList = document.getElementById("topicList");
 const bossName = document.getElementById("bossName");
 const bossHpText = document.getElementById("bossHpText");
 const bossHpFill = document.getElementById("bossHpFill");
+const bossAvatar = document.getElementById("bossAvatar");
 
 const timerDisplay = document.getElementById("timerDisplay");
 const startBtn = document.getElementById("startBtn");
@@ -110,19 +111,23 @@ const soundToggleBtn = document.getElementById("soundToggleBtn");
 const testSoundBtn = document.getElementById("testSoundBtn");
 
 // Trigger CSS animation again.
+
 function triggerAnimation(element, className) {
     if (!element) return;
 
     element.classList.remove(className);
+
     void element.offsetWidth;
+
     element.classList.add(className);
 
-    if (className !== "boss-defeated") {
-        element.addEventListener("animationend", () => {
-            element.classList.remove(className);
-        }, { once: true });
-    }
+    if (className === "boss-defeated") return;
+
+    element.addEventListener("animationend", () => {
+        element.classList.remove(className);
+    }, { once: true });
 }
+
 
 // Create break dashboard.
 const breakPanel = document.createElement("div");
@@ -826,6 +831,7 @@ function renderBattle() {
     bossHpFill.style.width = `${healthPercentage}%`;
 
     if (topic.bossHp > 0) {
+        bossAvatar.classList.remove("boss-defeated");
         bossHpFill.classList.remove("boss-defeated");
     }
 }
@@ -1016,7 +1022,7 @@ const breakTimer = new BreakTimer({
 
 const timer = new FocusTimer({
     durationSeconds: 25 * 60,
-    blockSeconds: 5 * 60,
+    blockSeconds: 5*60,
 
     onTick: (state) => {
         updateTimerUI(state);
@@ -1053,14 +1059,14 @@ const timer = new FocusTimer({
             playVictorySound();
             awardXp(20);
 
-            triggerAnimation(bossHpFill, "boss-defeated");
+            triggerAnimation(bossAvatar, "boss-defeated");
 
             sessionMessage.textContent =
                 `🎉 ${topic.name} Monster defeated! +20 bonus XP!`;
 
             renderBossCollection();
         } else {
-            triggerAnimation(bossName, "boss-hit");
+            triggerAnimation(bossAvatar, "boss-hit");
 
             sessionMessage.textContent =
                 `Amazing! Your pet dealt ${actualDamage} damage!`;

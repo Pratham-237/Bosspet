@@ -556,12 +556,21 @@ input:focus-visible {
     color: white;
     font-size: 13px;
     font-weight: 900;
-    transition: 0.2s;
+    transition:
+        transform 0.25s ease,
+        filter 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .button:hover:not(:disabled) {
-    transform: translateY(-3px);
-    filter: brightness(1.12);
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.15);
+    box-shadow: 0 8px 20px rgba(155, 124, 255, 0.25);
+}
+
+.button:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+    box-shadow: none;
 }
 
 .button:disabled {
@@ -829,7 +838,7 @@ footer {
 }
 
 .boss-defeated {
-    animation: bossDefeated 0.7s ease forwards;
+    animation: bossDefeated 0.7s ease forwards !important;
 }
 
 .pet-level-up {
@@ -856,7 +865,7 @@ footer {
 .pet-evolution {
     position: relative;
     z-index: 2;
-    animation: petEvolution 1.5s ease-in-out;
+    animation: petEvolution 1.5s ease-in-out !important;
     transform-origin: center;
 }
 
@@ -1155,5 +1164,140 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     #dailyQuestList .topic-item {
         transition: none;
+    }
+}
+
+
+
+/* =====================================
+   DAY 3 — ENHANCED BATTLE ANIMATIONS
+===================================== */
+
+/* Stronger pet attack */
+@keyframes petAttack {
+    0% {
+        transform: translateX(0) translateY(0) scale(1);
+        filter: brightness(1);
+    }
+
+    25% {
+        transform: translateX(8px) translateY(-8px) scale(1.12);
+    }
+
+    50% {
+        transform: translateX(28px) translateY(-18px) scale(1.2) rotate(8deg);
+        filter: brightness(1.5) drop-shadow(0 0 14px #9b7cff);
+    }
+
+    75% {
+        transform: translateX(10px) translateY(-5px) scale(1.08);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0) scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* Dramatic boss hit reaction */
+@keyframes bossHit {
+    0%, 100% {
+        transform: translateX(0) rotate(0) scale(1);
+        filter: brightness(1);
+    }
+
+    15% {
+        transform: translateX(-12px) rotate(-7deg) scale(0.95);
+        filter: brightness(2) saturate(0.5);
+    }
+
+    30% {
+        transform: translateX(12px) rotate(7deg) scale(1.05);
+    }
+
+    45% {
+        transform: translateX(-9px) rotate(-5deg);
+        filter: brightness(1.5);
+    }
+
+    60% {
+        transform: translateX(9px) rotate(5deg);
+    }
+
+    80% {
+        transform: translateX(-4px) rotate(-2deg);
+    }
+}
+
+/* Boss defeat effect */
+@keyframes bossDefeated {
+    0% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+        filter: brightness(1);
+    }
+
+    25% {
+        opacity: 1;
+        transform: scale(1.2) rotate(-10deg);
+        filter: brightness(2) drop-shadow(0 0 25px #ff70b8);
+    }
+
+    60% {
+        opacity: 0.7;
+        transform: scale(0.8) rotate(15deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.2) rotate(35deg);
+        filter: brightness(2);
+    }
+}
+
+/* Rewarding pet level-up */
+@keyframes petLevelUp {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 transparent);
+    }
+
+    20% {
+        transform: scale(0.9);
+    }
+
+    45% {
+        transform: scale(1.35) rotate(8deg);
+        filter: drop-shadow(0 0 15px #ffcf5e)
+                drop-shadow(0 0 30px #9b7cff);
+    }
+
+    65% {
+        transform: scale(1.2) rotate(-6deg);
+    }
+
+    85% {
+        transform: scale(1.08);
+    }
+}
+
+/* Smooth animation rendering */
+.pet-attack,
+.boss-hit,
+.boss-defeated,
+.pet-level-up,
+.pet-evolution {
+    will-change: transform, opacity, filter;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .pet-attack,
+    .boss-hit,
+    .boss-defeated,
+    .pet-level-up,
+    .pet-evolution {
+        animation: none !important;
+        will-change: auto;
     }
 }
